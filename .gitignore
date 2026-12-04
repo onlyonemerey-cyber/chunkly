@@ -1,0 +1,6 @@
+node_modules/
+frontend/dist/
+backend/chunkly.exe
+backend/chunkly
+*.pdf
+*.tsbuildinfo

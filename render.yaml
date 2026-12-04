@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: chunkly
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false        # set in the Render dashboard (optional)
+      - key: CLAUDE_EFFORT
+        value: low
+      - key: AI_CHECKS_PER_HOUR
+        value: "40"

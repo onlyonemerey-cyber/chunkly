@@ -1,0 +1,696 @@
+{
+  "title": "Chunks in Motion",
+  "subtitle": "From Reading Passages to Band 9 Speaking",
+  "level": "B1+",
+  "audience": "Ages 17+",
+  "profile": {
+    "strengths": "Follows clear main ideas in reading and audio, expresses basic opinions, and discusses familiar routines or experiences.",
+    "gaps": [
+      "Overuses basic words and clichés (nice, big, crowded, look around, mostly) instead of natural language chunks.",
+      "Gives flat lists or short answers in speaking rather than layered explanations, contrast, cause-and-effect, or abstract Part 3 analysis.",
+      "Recognizes advanced vocabulary passively in reading, but struggles to transfer it into active speaking, writing, and clear pronunciation."
+    ],
+    "approach": "Practical, scaffolded, confidence-building activities connecting all 7 language areas around idiomatic chunks, sentence frames, voice notes, speech-to-text checks, and shared board prompts."
+  },
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "Hometowns, Roots & Atmosphere",
+      "focus": "Speaking Part 1: Opening Frame, Contrast & Sensory Imagery",
+      "emoji": "🏙️",
+      "accent": "#2dd4bf",
+      "passage": "Growing up in a fast-changing city often means living with sharp contrasts. By and large, modern urban centers offer exciting jobs, universities, and lively cafés, yet too much steel and traffic can turn a neighborhood into a concrete jungle where green spaces feel scarce. Still, even in busy cities, certain places speak to the human soul—like a quiet lakeside path, an old botanical garden, or a bustling weekend market. Those shared local spots often act as social glue, bringing neighbors and students together across generations. Whenever life feels rushed, stepping outside for ten minutes to take stock of your surroundings helps you notice the small details that make your hometown feel like home.",
+      "vocab": [
+        {"chunk": "a concrete jungle", "color": "teal", "meaning": "A city dominated by buildings and traffic with little green space.", "upgrade": "a very crowded city with lots of buildings", "example": "High-rises and heavy traffic can make a city feel like a concrete jungle without parks.", "stress": "a con-CRETE JUN-gle"},
+        {"chunk": "speak to the human soul", "color": "amber", "meaning": "To affect people deeply on an emotional level.", "upgrade": "make me feel very happy", "example": "Open mountain views and quiet streets really speak to the human soul.", "stress": "speak to the HU-man SOUL"},
+        {"chunk": "social glue", "color": "plum", "meaning": "Shared spaces, habits, or values that bring people together.", "upgrade": "something that makes people friendly", "example": "Local cafés and community markets act as social glue in my hometown.", "stress": "SO-cial GLUE"},
+        {"chunk": "take stock of the surroundings", "color": "emerald", "meaning": "To pause and observe what is happening around you.", "upgrade": "look around", "example": "I like walking along the river to take stock of my surroundings after a busy week.", "stress": "take STOCK of your sur-ROUN-dings"},
+        {"chunk": "by and large", "color": "coral", "meaning": "Generally; on the whole.", "upgrade": "mostly / in general", "example": "By and large, my hometown is welcoming and easy to get around.", "stress": "by and LARGE"}
+      ],
+      "model": {
+        "question": "Where are you from?",
+        "answer": "By and large, I'm from a lively city that balances fast-paced student life with green spaces. While parts of it can feel like a concrete jungle during rush hour, nearby parks and hills speak to the human soul and help me take stock of my surroundings. Shared local spots also create real social glue among residents."
+      },
+      "tasks": [
+        {
+          "id": "u1-reading",
+          "skill": "reading",
+          "title": "Contrast & Place Spotter",
+          "type": "quiz",
+          "instructions": "Read the passage and find the 5 target chunks. Does each chunk describe a challenge or a positive anchor of city life?",
+          "questions": [
+            {"prompt": "a concrete jungle", "options": ["Challenge", "Positive anchor"], "answer": 0},
+            {"prompt": "speak to the human soul", "options": ["Challenge", "Positive anchor"], "answer": 1},
+            {"prompt": "social glue", "options": ["Challenge", "Positive anchor"], "answer": 1},
+            {"prompt": "take stock of your surroundings", "options": ["Challenge", "Positive anchor"], "answer": 1},
+            {"prompt": "By and large, modern urban centers offer exciting jobs, universities, and lively cafés", "options": ["Challenge", "Positive anchor"], "answer": 1}
+          ]
+        },
+        {
+          "id": "u1-reading-ext",
+          "skill": "reading",
+          "title": "Extension: Contrast Sentence",
+          "type": "open",
+          "mode": "write",
+          "instructions": "Write ONE new sentence contrasting a noisy street with a peaceful local spot.",
+          "minWords": 12,
+          "maxWords": 45,
+          "targetChunks": ["a concrete jungle", "speak to the human soul", "social glue", "take stock of the surroundings", "by and large"],
+          "minChunks": 1,
+          "requirements": ["One sentence only", "A clear contrast between a noisy place and a peaceful place", "Use at least one target chunk"]
+        },
+        {
+          "id": "u1-listening",
+          "skill": "listening",
+          "title": "Attitude & Atmosphere Tracker",
+          "type": "quiz",
+          "instructions": "Listen to two young adults talking about moving to a bigger city. Match Speaker A or Speaker B to each statement.",
+          "dialogue": [
+            {"speaker": "A", "text": "When I moved here for university, the traffic and the high-rises honestly overwhelmed me. Without the river park, the city would just be a concrete jungle."},
+            {"speaker": "B", "text": "For me it was the opposite. I loved the energy, especially the weekend market. Everyone meets there, students, grandparents, shop owners. It's real social glue."},
+            {"speaker": "A", "text": "I get that, but I still need quiet corners. After lectures I sit by the water for ten minutes just to take stock of my surroundings and think."},
+            {"speaker": "B", "text": "By and large I'm a people person, so community spaces matter more to me than silence."}
+          ],
+          "questions": [
+            {"prompt": "Prefers quiet places to pause and reflect.", "options": ["Speaker A", "Speaker B"], "answer": 0},
+            {"prompt": "Values community spaces that bring people together.", "options": ["Speaker A", "Speaker B"], "answer": 1},
+            {"prompt": "Feels a big city can become overwhelming without green spaces.", "options": ["Speaker A", "Speaker B"], "answer": 0}
+          ]
+        },
+        {
+          "id": "u1-pron",
+          "skill": "pronunciation",
+          "title": "Stress & Linking in Chunks",
+          "type": "pronunciation",
+          "instructions": "Listen, then say each chunk with natural stress and connected speech. Use the mic for a speech-to-text check.",
+          "items": [
+            {"text": "by and large", "stress": "by and LARGE", "tip": "Link \"and\" softly: by-n-LARGE"},
+            {"text": "take stock of my surroundings", "stress": "take STOCK of my sur-ROUN-dings", "tip": "Link \"stock of\" → stoc-kof"},
+            {"text": "social glue", "stress": "SO-cial GLUE", "tip": "Both words carry stress"},
+            {"text": "a concrete jungle", "stress": "a con-CRETE JUN-gle", "tip": "Weak schwa on \"a\""},
+            {"text": "speak to the human soul", "stress": "speak to the HU-man SOUL", "tip": "\"to the\" is quick and light"}
+          ]
+        },
+        {
+          "id": "u1-grammar",
+          "skill": "grammar",
+          "title": "Contrast & Concession Builder",
+          "type": "gapfill",
+          "instructions": "Complete each sentence using although, even though, or while.",
+          "items": [
+            {"before": "", "after": "the city center feels like a concrete jungle at rush hour, the park nearby is very calm.", "options": ["Although", "Even though", "While", "Because"], "accepted": ["although", "even though", "while"]},
+            {"before": "", "after": "I love living here, the traffic can get stressful.", "options": ["Although", "Even though", "While", "So"], "accepted": ["although", "even though", "while"]},
+            {"before": "", "after": "some neighborhoods are noisy, local markets still act as social glue.", "options": ["Although", "Even though", "While", "Unless"], "accepted": ["although", "even though", "while"]}
+          ]
+        },
+        {
+          "id": "u1-vocab",
+          "skill": "vocabulary",
+          "title": "Cliché-to-Chunk Upgrade",
+          "type": "rewrite",
+          "instructions": "Rewrite each basic sentence using the vocabulary cards.",
+          "items": [
+            {"from": "In general, my hometown is good for students.", "hint": "By and large, …"},
+            {"from": "Too many tall buildings with no parks feel stressful.", "hint": "… a concrete jungle."},
+            {"from": "I like to stop and look around the park.", "hint": "I like to …"},
+            {"from": "Local cafes help people connect.", "hint": "… social glue."},
+            {"from": "Sunset by the water gives me a deep emotional feeling.", "hint": "… speak to the human soul."}
+          ],
+          "targetChunks": ["by and large", "a concrete jungle", "take stock of the surroundings", "social glue", "speak to the human soul"],
+          "minChunks": 5
+        },
+        {
+          "id": "u1-speaking",
+          "skill": "speaking",
+          "title": "3-Layer Opening: “Where are you from?”",
+          "type": "open",
+          "mode": "speak",
+          "seconds": 30,
+          "instructions": "Answer “Where are you from?” in 20–30 seconds using 3 steps: (1) Where — state your city/town. (2) Contrast — compare two sides of it. (3) Feeling — share how it makes you feel. Do NOT use “nice”, “big” or “famous”. Use at least 2 chunks.",
+          "minWords": 40,
+          "maxWords": 110,
+          "targetChunks": ["a concrete jungle", "speak to the human soul", "social glue", "take stock of the surroundings", "by and large"],
+          "minChunks": 2,
+          "bannedWords": ["nice", "big", "famous"],
+          "requirements": ["Step 1: where", "Step 2: a contrast between two sides of the place", "Step 3: a feeling", "At least 2 target chunks", "No nice / big / famous"]
+        },
+        {
+          "id": "u1-writing",
+          "skill": "writing",
+          "title": "Hometown Snapshot Paragraph",
+          "type": "open",
+          "mode": "write",
+          "instructions": "Write a 120–150 word paragraph describing your hometown's atmosphere and community life. Include at least 3 target chunks and 1 contrast linker (although / even though / while).",
+          "minWords": 120,
+          "maxWords": 150,
+          "targetChunks": ["a concrete jungle", "speak to the human soul", "social glue", "take stock of the surroundings", "by and large"],
+          "minChunks": 3,
+          "requiredAny": [{"label": "contrast linker", "words": ["although", "even though", "while"]}],
+          "requirements": ["120–150 words", "At least 3 target chunks", "At least 1 contrast linker"]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "Work, Study & Daily Routines",
+      "focus": "Escaping Chronological Lists, Focus & Cause-and-Effect",
+      "emoji": "🎧",
+      "accent": "#fbbf24",
+      "passage": "Many students and young workers struggle not because they lack effort, but because they manage their attention poorly. When a deadline approaches, it is easy to develop tunnel vision, staring at one small task for hours while forgetting broader priorities or rest breaks. In structured study or work environments, certain rules and safety steps have to be followed to the letter so nothing goes wrong. At the same time, constant notifications break concentration, which is why many people put on headphones or close their door to build a small invisible fence around their minds. Interestingly, once you step back with a calm head, you often discover that the answers have been there all along—waiting to be noticed when your mind isn't overloaded.",
+      "vocab": [
+        {"chunk": "tunnel vision", "color": "teal", "meaning": "Focusing so narrowly on one task that other important things are ignored.", "upgrade": "focusing on only one thing and forgetting others", "example": "Exam stress can give students tunnel vision so they forget to take breaks.", "stress": "TUN-nel VI-sion"},
+        {"chunk": "followed to the letter", "color": "amber", "meaning": "Obeyed or carried out with exact precision.", "upgrade": "followed every single rule strictly", "example": "Lab safety instructions have to be followed to the letter.", "stress": "FOL-lowed to the LET-ter"},
+        {"chunk": "a small invisible fence around our minds", "color": "plum", "meaning": "A mental boundary created (e.g., via headphones or focus) to shut out distractions.", "upgrade": "blocking noise so nobody bothers me", "example": "Putting on instrumental music creates a small invisible fence around my mind during study sessions.", "stress": "a small in-VIS-i-ble FENCE a-round our MINDS"},
+        {"chunk": "the answers have been there all along", "color": "emerald", "meaning": "Realizing a solution existed the whole time without being noticed.", "upgrade": "finally finding the obvious answer", "example": "After a short walk, I realized the answers had been there all along in my notes.", "stress": "the AN-swers have been there all a-LONG"}
+      ],
+      "model": {
+        "question": "How do you stay focused when studying?",
+        "answer": "I use headphones to create a small invisible fence around my mind so I don't get distracted. Without that, I can easily slip into tunnel vision on one minor detail, whereas when key steps are followed to the letter and I take a clear break, I often see that the answers have been there all along."
+      },
+      "tasks": [
+        {
+          "id": "u2-reading",
+          "skill": "reading",
+          "title": "Habit & Focus Breakdown",
+          "type": "quiz",
+          "instructions": "Match each chunk to what it shows in the text.",
+          "questions": [
+            {"prompt": "tunnel vision", "options": ["A mental boundary against noise/distractions", "Focusing so narrowly on one detail that other things are missed", "Following rules or steps with exact care", "Suddenly seeing a solution that was already there"], "answer": 1},
+            {"prompt": "followed to the letter", "options": ["A mental boundary against noise/distractions", "Focusing so narrowly on one detail that other things are missed", "Following rules or steps with exact care", "Suddenly seeing a solution that was already there"], "answer": 2},
+            {"prompt": "a small invisible fence around our minds", "options": ["A mental boundary against noise/distractions", "Focusing so narrowly on one detail that other things are missed", "Following rules or steps with exact care", "Suddenly seeing a solution that was already there"], "answer": 0},
+            {"prompt": "the answers have been there all along", "options": ["A mental boundary against noise/distractions", "Focusing so narrowly on one detail that other things are missed", "Following rules or steps with exact care", "Suddenly seeing a solution that was already there"], "answer": 3}
+          ]
+        },
+        {
+          "id": "u2-listening",
+          "skill": "listening",
+          "title": "Routine & Distraction Log",
+          "type": "quiz",
+          "instructions": "Listen to a student and a part-time worker talk about their routines. Answer the questions.",
+          "dialogue": [
+            {"speaker": "A", "text": "My biggest problem is my phone. Every notification breaks my concentration, and group chats are the worst."},
+            {"speaker": "B", "text": "At the café where I work, it's the noise. Coffee machines, music, customers talking. So on my break I put on headphones. It's like a small invisible fence around my mind."},
+            {"speaker": "A", "text": "I've started putting my phone in another room. And when I'm stuck on a problem, I go for a short walk. Usually I come back and realize the answers have been there all along."},
+            {"speaker": "B", "text": "For me, the hygiene rules at work have to be followed to the letter, so I write checklists. That stops me getting tunnel vision on one order."}
+          ],
+          "questions": [
+            {"prompt": "Which TWO distractions are mentioned?", "options": ["Phone notifications and café noise", "Traffic and roommates", "Television and video games", "Hunger and tiredness"], "answer": 0},
+            {"prompt": "How does the student stay focused?", "options": ["Studies in a library", "Puts the phone in another room", "Drinks more coffee", "Studies late at night"], "answer": 1},
+            {"prompt": "What does the student do when stuck on a problem?", "options": ["Asks a teacher", "Searches online", "Goes for a short walk", "Skips the task"], "answer": 2},
+            {"prompt": "How does the worker avoid tunnel vision?", "options": ["Takes longer breaks", "Writes checklists", "Works fewer hours", "Turns off music"], "answer": 1}
+          ]
+        },
+        {
+          "id": "u2-pron",
+          "skill": "pronunciation",
+          "title": "Thought-Group Pacing",
+          "type": "pronunciation",
+          "instructions": "Read each phrase in one smooth thought group without rushing every word.",
+          "items": [
+            {"text": "tunnel vision", "stress": "TUN-nel VI-sion", "tip": "\"vision\" = VIZH-un"},
+            {"text": "followed to the letter", "stress": "FOL-lowed to the LET-ter", "tip": "\"to the\" is weak and quick"},
+            {"text": "a small invisible fence around our minds", "stress": "a small in-VIS-i-ble FENCE a-round our MINDS", "tip": "Keep it as ONE thought group"},
+            {"text": "the answers have been there all along", "stress": "the AN-swers have been there all a-LONG", "tip": "\"have been\" → 'v bin"}
+          ]
+        },
+        {
+          "id": "u2-grammar",
+          "skill": "grammar",
+          "title": "Cause, Effect & Conditionals",
+          "type": "gapfill",
+          "instructions": "Complete the sentences using because of, as a result, if, or unless.",
+          "items": [
+            {"before": "I can lose track of time", "after": "tunnel vision during exam prep.", "options": ["because of", "as a result", "if", "unless"], "accepted": ["because of"]},
+            {"before": "", "after": "I put on headphones, I can build a small invisible fence around my mind.", "options": ["Because of", "As a result", "If", "Unless"], "accepted": ["if"]},
+            {"before": "", "after": "you follow the instructions to the letter, you will avoid mistakes.", "options": ["Because of", "As a result", "If", "Unless"], "accepted": ["if"]},
+            {"before": "I took a short break;", "after": ", I noticed the answers had been there all along.", "options": ["because of", "as a result", "if", "unless"], "accepted": ["as a result"]}
+          ]
+        },
+        {
+          "id": "u2-vocab",
+          "skill": "vocabulary",
+          "title": "Scenario-to-Chunk Matching",
+          "type": "rewrite",
+          "instructions": "Choose the best chunk for each situation and write one full sentence.",
+          "items": [
+            {"from": "Following safety or exam rules with exact precision", "hint": "followed to the letter"},
+            {"from": "Staring at one small task for hours and forgetting other work", "hint": "tunnel vision"},
+            {"from": "Using headphones/quiet space to block out distractions", "hint": "a small invisible fence around my mind"},
+            {"from": "Finding the solution you needed after stepping back", "hint": "the answers had been there all along"}
+          ],
+          "targetChunks": ["followed to the letter", "tunnel vision", "a small invisible fence around our minds", "the answers have been there all along"],
+          "minChunks": 4
+        },
+        {
+          "id": "u2-speaking",
+          "skill": "speaking",
+          "title": "No-Timetable Routine Talk",
+          "type": "open",
+          "mode": "speak",
+          "seconds": 90,
+          "instructions": "Answer “How do you stay focused when studying?” and describe a helpful study or work routine in 60–90 seconds. Rule: do NOT list clock times (“at 7:00, then at 8:00…”). Focus on what helps you focus and what happens because of it. Use at least 2 chunks.",
+          "minWords": 90,
+          "maxWords": 230,
+          "targetChunks": ["tunnel vision", "followed to the letter", "a small invisible fence around our minds", "the answers have been there all along"],
+          "minChunks": 2,
+          "requirements": ["No chronological clock-time list", "Cause-and-effect explanation", "At least 2 target chunks"]
+        },
+        {
+          "id": "u2-writing",
+          "skill": "writing",
+          "title": "Practical Study/Work Habit Tip",
+          "type": "open",
+          "mode": "write",
+          "instructions": "Write a 120–150 word paragraph giving advice to classmates on how to study or work effectively. Include at least 2 target chunks and 1 cause-and-effect expression (because of / as a result / if / unless).",
+          "minWords": 120,
+          "maxWords": 150,
+          "targetChunks": ["tunnel vision", "followed to the letter", "a small invisible fence around our minds", "the answers have been there all along"],
+          "minChunks": 2,
+          "requiredAny": [{"label": "cause-and-effect expression", "words": ["because of", "as a result", "if", "unless"]}],
+          "requirements": ["120–150 words", "Advice to classmates", "At least 2 target chunks", "1 cause-and-effect expression"]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "Time, History & Human Ingenuity",
+      "focus": "Speaking Part 2: Long Turn Narrative Arc, Speculation & Evidence",
+      "emoji": "🏺",
+      "accent": "#c084fc",
+      "passage": "When we look at ancient monuments or early human settlements, our everyday sense of time suddenly shifts. Thousands of years can seem like a lifetime in human history, yet in Earth's timeline they are barely a geological eye blink. Often, archaeologists have no bones to tell the story—meaning fragile tools, wooden structures, or everyday objects have long disappeared. Instead of guessing wildly, researchers rely on careful investigation, testing ideas through trial and error and scientific evidence. Step by step, historians unravel the secrets of how past societies built cities, farmed, and solved practical problems, often reaching an inescapable conclusion about how clever and adaptable people were even centuries ago.",
+      "vocab": [
+        {"chunk": "a geological eye blink", "color": "teal", "meaning": "An extremely short period in geological time.", "upgrade": "a very short time in history", "example": "Recorded human history is just a geological eye blink compared to the age of the Earth.", "stress": "a ge-o-LOG-i-cal EYE blink"},
+        {"chunk": "no bones to tell the story", "color": "amber", "meaning": "No physical evidence remains to explain what happened.", "upgrade": "there is no proof left", "example": "Because the wooden boats decayed, there were no bones to tell the story of how they crossed the water.", "stress": "no BONES to TELL the STO-ry"},
+        {"chunk": "unravel the secrets of", "color": "plum", "meaning": "Gradually discover or solve something mysterious or complex.", "upgrade": "find out the mysteries of", "example": "Archaeologists use new tools to unravel the secrets of ancient trade routes.", "stress": "un-RA-vel the SE-crets of"},
+        {"chunk": "trial and error", "color": "emerald", "meaning": "Repeated experimentation until something works.", "upgrade": "trying many times until it works", "example": "Early inventors improved their designs through trial and error.", "stress": "TRI-al and ER-ror"},
+        {"chunk": "an inescapable conclusion", "color": "coral", "meaning": "A logical conclusion that is very difficult to avoid.", "upgrade": "the only thing we can think", "example": "Looking at the evidence, it is an inescapable conclusion that planning was essential.", "stress": "an in-es-CAP-a-ble con-CLU-sion"}
+      ],
+      "model": {
+        "question": "Describe a historical period or mystery you find interesting",
+        "answer": "Compared to Earth's long timeline, ancient civilizations existed for a geological eye blink, yet their achievements still amaze me. Because there are often no bones to tell the story of everyday life, people imagine all sorts of theories. Through research and trial and error, experts unravel the secrets of how those builders worked, leading to an inescapable conclusion that early communities were remarkably skilled."
+      },
+      "tasks": [
+        {
+          "id": "u3-reading",
+          "skill": "reading",
+          "title": "Evidence vs. Mystery",
+          "type": "quiz",
+          "instructions": "Sort the ideas from the text into two lists: (1) Missing evidence / Short time in history; (2) Testing ideas & Discovering answers.",
+          "questions": [
+            {"prompt": "Thousands of years are barely a geological eye blink.", "options": ["(1) Missing evidence / Short time", "(2) Testing & Discovering"], "answer": 0},
+            {"prompt": "Fragile tools and wooden structures have long disappeared.", "options": ["(1) Missing evidence / Short time", "(2) Testing & Discovering"], "answer": 0},
+            {"prompt": "Researchers test ideas through trial and error.", "options": ["(1) Missing evidence / Short time", "(2) Testing & Discovering"], "answer": 1},
+            {"prompt": "Historians unravel the secrets of how past societies built cities.", "options": ["(1) Missing evidence / Short time", "(2) Testing & Discovering"], "answer": 1},
+            {"prompt": "Archaeologists often have no bones to tell the story.", "options": ["(1) Missing evidence / Short time", "(2) Testing & Discovering"], "answer": 0},
+            {"prompt": "Evidence leads to an inescapable conclusion about how clever people were.", "options": ["(1) Missing evidence / Short time", "(2) Testing & Discovering"], "answer": 1}
+          ]
+        },
+        {
+          "id": "u3-listening",
+          "skill": "listening",
+          "title": "Investigating the Past",
+          "type": "quiz",
+          "instructions": "Listen to the short clip about how researchers study past events when records are limited. Mark True or False.",
+          "dialogue": [
+            {"speaker": "A", "text": "For most of human history, people didn't write anything down. So when we study an ancient village, we often have no bones to tell the story—no letters, no diaries, sometimes not even the houses."},
+            {"speaker": "A", "text": "What we do instead is test ideas step by step. Can this kind of clay survive a fire? Could this tool cut wood? It's a lot of trial and error."},
+            {"speaker": "A", "text": "And slowly the evidence adds up. When five different clues point in the same direction, we reach an inescapable conclusion."}
+          ],
+          "questions": [
+            {"prompt": "Researchers always have complete written records from the past.", "options": ["True", "False"], "answer": 1},
+            {"prompt": "Testing ideas step by step helps experts solve mysteries.", "options": ["True", "False"], "answer": 0},
+            {"prompt": "Evidence can lead to a logical conclusion.", "options": ["True", "False"], "answer": 0}
+          ]
+        },
+        {
+          "id": "u3-pron",
+          "skill": "pronunciation",
+          "title": "Smooth Linking & Syllable Stress",
+          "type": "pronunciation",
+          "instructions": "Practice saying these chunks clearly and smoothly.",
+          "items": [
+            {"text": "a geological eye blink", "stress": "a ge-o-LOG-i-cal EYE blink", "tip": "Main stress on LOG"},
+            {"text": "no bones to tell the story", "stress": "no BONES to TELL the STO-ry", "tip": "Three strong beats"},
+            {"text": "unravel the secrets of", "stress": "un-RA-vel the SE-crets of", "tip": "Link \"secrets of\" → secret-sof"},
+            {"text": "trial and error", "stress": "TRI-al and ER-ror", "tip": "\"and\" → 'n"},
+            {"text": "an inescapable conclusion", "stress": "an in-es-CAP-a-ble con-CLU-sion", "tip": "Link \"an inescapable\" → a-nin…"}
+          ]
+        },
+        {
+          "id": "u3-grammar",
+          "skill": "grammar",
+          "title": "Past Speculation & Deduction",
+          "type": "gapfill",
+          "instructions": "Complete each sentence using must have, might have, or could have + past participle of the verb in brackets.",
+          "items": [
+            {"before": "Builders", "after": "(use) simple tools and trial and error over many years.", "accepted": ["must have used", "might have used", "could have used", "may have used"]},
+            {"before": "Because there are no bones to tell the story, historians", "after": "(miss) some daily details.", "accepted": ["might have missed", "could have missed", "may have missed", "must have missed"]},
+            {"before": "Looking at the clues, experts", "after": "(reach) an inescapable conclusion.", "accepted": ["must have reached", "might have reached", "could have reached"]}
+          ]
+        },
+        {
+          "id": "u3-vocab",
+          "skill": "vocabulary",
+          "title": "Evidence & Discovery Sort",
+          "type": "rewrite",
+          "instructions": "Group A = Time & Missing Evidence (a geological eye blink, no bones to tell the story). Group B = Discovery & Conclusion (unravel the secrets of, trial and error, an inescapable conclusion). Write 1 sentence from each group.",
+          "items": [
+            {"from": "Group A sentence", "hint": "a geological eye blink / no bones to tell the story"},
+            {"from": "Group B sentence", "hint": "unravel the secrets of / trial and error / an inescapable conclusion"}
+          ],
+          "targetChunks": ["a geological eye blink", "no bones to tell the story", "unravel the secrets of", "trial and error", "an inescapable conclusion"],
+          "minChunks": 2
+        },
+        {
+          "id": "u3-speaking",
+          "skill": "speaking",
+          "title": "Part 2 Historical Narrative Arc",
+          "type": "open",
+          "mode": "speak",
+          "seconds": 120,
+          "prepSeconds": 60,
+          "instructions": "Prepare for 1 minute, then speak for 90–120 seconds: “Describe a historical period or mystery you find interesting.” Include: a hook (what it is), what evidence is missing or challenging, how people learn about it, and why it still matters today. Use at least 3 chunks.",
+          "minWords": 140,
+          "maxWords": 300,
+          "targetChunks": ["a geological eye blink", "no bones to tell the story", "unravel the secrets of", "trial and error", "an inescapable conclusion"],
+          "minChunks": 3,
+          "requirements": ["Hook: what it is", "Missing / challenging evidence", "How people learn about it", "Why it matters today", "At least 3 target chunks"]
+        },
+        {
+          "id": "u3-writing",
+          "skill": "writing",
+          "title": "Learning from the Past",
+          "type": "open",
+          "mode": "write",
+          "instructions": "Write a 130–160 word paragraph explaining how people discover how past inventions or events worked. Include at least 3 target chunks and 1 past speculation phrase (must have / might have / could have).",
+          "minWords": 130,
+          "maxWords": 160,
+          "targetChunks": ["a geological eye blink", "no bones to tell the story", "unravel the secrets of", "trial and error", "an inescapable conclusion"],
+          "minChunks": 3,
+          "requiredAny": [{"label": "past speculation phrase", "words": ["must have", "might have", "could have", "may have"]}],
+          "requirements": ["130–160 words", "At least 3 target chunks", "1 past speculation phrase"]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "number": 4,
+      "title": "Consumer Habits & Psychology",
+      "focus": "Parts 1 & 2: Nuance, Persuasion & Subtext",
+      "emoji": "🛍️",
+      "accent": "#34d399",
+      "passage": "Walk into any busy store or scroll through an online shop, and you will see psychology at work everywhere. Bright displays, smart lighting, and clever packaging are designed to catch the customer's eye within seconds. Even so, many people still leave empty-handed when prices feel too high, sizes are missing, or they decide they don't really need the item. A shopper might look calm and picky on the outside, while deep down they are simply worried about wasting money or making a bad choice. Likewise, when we watch others buy expensive things or skip a sale, it is easy to jump to false conclusions about their budget or personality without knowing the real reason.",
+      "vocab": [
+        {"chunk": "catch the customer's eye", "color": "teal", "meaning": "Attract someone's attention visually.", "upgrade": "make people look at something", "example": "Window displays use warm lighting and bold colors to catch the customer's eye.", "stress": "CATCH the customer's EYE"},
+        {"chunk": "leave empty-handed", "color": "amber", "meaning": "Leave without buying, getting, or achieving anything.", "upgrade": "get nothing in the end", "example": "When popular sizes sell out quickly, shoppers often leave empty-handed.", "stress": "LEAVE empty-HANDED"},
+        {"chunk": "deep down", "color": "plum", "meaning": "At someone's genuine inner emotional level.", "upgrade": "inside my heart", "example": "Even when someone says they don't care about discounts, deep down most people like a good deal.", "stress": "DEEP DOWN"},
+        {"chunk": "jump to false conclusions", "color": "emerald", "meaning": "Decide something incorrectly without enough evidence.", "upgrade": "guess wrong without facts", "example": "Don't jump to false conclusions about someone's habits just from one shopping trip.", "stress": "JUMP to FALSE conclusions"}
+      ],
+      "model": {
+        "question": "Do you enjoy shopping?",
+        "answer": "It depends on my mood. Attractive shop windows easily catch the customer's eye, but if I don't see genuine value, I'm happy to leave empty-handed. Deep down, I prefer buying things I'll truly use rather than impulse items, and I try not to jump to false conclusions about why other people shop the way they do."
+      },
+      "tasks": [
+        {
+          "id": "u4-reading",
+          "skill": "reading",
+          "title": "Display vs. Decision",
+          "type": "open",
+          "mode": "write",
+          "instructions": "Answer in short notes: (1) What do shops use to attract attention? (2) Why do people sometimes leave without buying? (3) What is the difference between how someone acts and how they feel inside?",
+          "minWords": 25,
+          "maxWords": 120,
+          "targetChunks": ["catch the customer's eye", "leave empty-handed", "deep down", "jump to false conclusions"],
+          "minChunks": 1,
+          "reference": "(1) Bright displays, smart lighting, clever packaging. (2) Prices feel too high, sizes are missing, or they decide they don't really need the item. (3) A shopper may look calm and picky on the outside, while deep down they are worried about wasting money or making a bad choice.",
+          "requirements": ["Answer all 3 questions", "Information must match the passage"]
+        },
+        {
+          "id": "u4-listening",
+          "skill": "listening",
+          "title": "Shoppers' Real Motives",
+          "type": "quiz",
+          "instructions": "Listen to two speakers talk about shopping and assumptions about buyers. Match each speaker to their main point.",
+          "dialogue": [
+            {"speaker": "1", "text": "Honestly, I'm a window shopper. Displays catch my eye all the time, but I usually leave empty-handed because deep down I hate wasting money."},
+            {"speaker": "2", "text": "What annoys me is when people judge others. Someone buys an expensive bag and everyone assumes they're rich. Maybe they saved for a year! We jump to false conclusions too easily."}
+          ],
+          "questions": [
+            {"prompt": "Looks at displays but often buys nothing.", "options": ["Speaker 1", "Speaker 2"], "answer": 0},
+            {"prompt": "People judge other shoppers without knowing the real reason.", "options": ["Speaker 1", "Speaker 2"], "answer": 1},
+            {"prompt": "Is worried about wasting money.", "options": ["Speaker 1", "Speaker 2"], "answer": 0}
+          ]
+        },
+        {
+          "id": "u4-pron",
+          "skill": "pronunciation",
+          "title": "Contrastive & Emotional Stress",
+          "type": "pronunciation",
+          "instructions": "Stress the CAPITALIZED words to show contrast or emotion.",
+          "items": [
+            {"text": "catch the customer's eye", "stress": "CATCH the customer's EYE", "tip": "Link \"catch the\""},
+            {"text": "leave empty-handed", "stress": "LEAVE empty-HANDED", "tip": "Don't drop the final /d/"},
+            {"text": "deep down", "stress": "DEEP DOWN", "tip": "Two equal strong beats"},
+            {"text": "jump to false conclusions", "stress": "JUMP to FALSE conclusions", "tip": "\"to\" → tuh"}
+          ]
+        },
+        {
+          "id": "u4-grammar",
+          "skill": "grammar",
+          "title": "Relative Clauses & Contrast",
+          "type": "gapfill",
+          "instructions": "Complete the sentences using who, which, where, even though, or whereas.",
+          "items": [
+            {"before": "Shoppers", "after": "look at bright displays often leave empty-handed.", "options": ["who", "which", "where", "whereas"], "accepted": ["who", "that"]},
+            {"before": "Stores", "after": "use warm lighting often catch the customer's eye.", "options": ["who", "which", "where", "even though"], "accepted": ["which", "that"]},
+            {"before": "", "after": "a person looks confident on the outside, deep down they may hesitate to spend.", "options": ["Even though", "Which", "Where", "Who"], "accepted": ["even though", "although", "while"]}
+          ]
+        },
+        {
+          "id": "u4-vocab",
+          "skill": "vocabulary",
+          "title": "Surface vs. Subtext Cards",
+          "type": "rewrite",
+          "instructions": "For each situation, write one sentence showing what happens on the surface and one sentence showing what someone feels deep down or why people jump to false conclusions.",
+          "items": [
+            {"from": "Someone puts items in an online cart and closes the tab.", "hint": "On the surface… / Deep down…"},
+            {"from": "Someone carries a big shopping bag without buying clothes.", "hint": "On the surface… / People might jump to false conclusions…"}
+          ],
+          "targetChunks": ["catch the customer's eye", "leave empty-handed", "deep down", "jump to false conclusions"],
+          "minChunks": 2
+        },
+        {
+          "id": "u4-speaking",
+          "skill": "speaking",
+          "title": "Nuance & Assumption Role-Play",
+          "type": "open",
+          "mode": "speak",
+          "seconds": 60,
+          "instructions": "Partner A says: “That guy left the shop with nothing — he must be broke.” First answer “Do you enjoy shopping?”, then reply to Partner A using “jump to false conclusions” and explain a possible real reason (deep down / leave empty-handed).",
+          "minWords": 60,
+          "maxWords": 170,
+          "targetChunks": ["catch the customer's eye", "leave empty-handed", "deep down", "jump to false conclusions"],
+          "minChunks": 2,
+          "requirements": ["Answer “Do you enjoy shopping?” with nuance (not just yes/no)", "Reply to the assumption using “jump to false conclusions”", "A possible real reason"]
+        },
+        {
+          "id": "u4-writing",
+          "skill": "writing",
+          "title": "Ads & Shopping Choices",
+          "type": "open",
+          "mode": "write",
+          "instructions": "Write a 120–150 word paragraph on whether shop displays and promotions help or mislead shoppers aged 17+. Include at least 2 target chunks and 1 relative clause (who / which / where).",
+          "minWords": 120,
+          "maxWords": 150,
+          "targetChunks": ["catch the customer's eye", "leave empty-handed", "deep down", "jump to false conclusions"],
+          "minChunks": 2,
+          "requiredAny": [{"label": "relative clause", "words": ["who", "which", "where"]}],
+          "requirements": ["120–150 words", "Clear position: help or mislead", "At least 2 target chunks", "1 relative clause"]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "number": 5,
+      "title": "Urbanization, Ecology & The Future",
+      "focus": "Speaking Part 3: Abstract Analysis, Scale & Systemic Risk",
+      "emoji": "🌍",
+      "accent": "#fb7185",
+      "passage": "Planning for the future requires looking beyond short-term convenience. If growing cities ignore water limits, green spaces, or rising temperatures, communities risk sleepwalking into a nightmare where everyday problems suddenly become crises. In many places, local infrastructure is already ill-equipped to cope with extreme weather, rapid population growth, or sudden supply disruptions. In farming and food systems, seasonal shortages—often called the hungry gap when stored food runs low before a new harvest—show how fragile food supplies can be without smart planning. True problem-solving means thinking across scales, from the infinitesimally small to the astronomically large, connecting tiny everyday choices like waste sorting to huge global trends like climate and urban growth.",
+      "vocab": [
+        {"chunk": "sleepwalking into a nightmare", "color": "teal", "meaning": "Moving toward a bad situation or disaster without realizing it.", "upgrade": "heading toward a big problem without noticing", "example": "Ignoring long-term water and housing limits can mean sleepwalking into a nightmare later.", "stress": "SLEEP-walk-ing in-to a NIGHT-mare"},
+        {"chunk": "ill-equipped to cope with", "color": "amber", "meaning": "Not properly prepared or able to deal with a difficulty.", "upgrade": "not ready to handle something", "example": "Older drainage systems can be ill-equipped to cope with heavy storms.", "stress": "ILL-e-QUIPPED to COPE with"},
+        {"chunk": "the hungry gap", "color": "plum", "meaning": "The period before a new harvest when food supplies are lowest.", "upgrade": "the time when food is low before harvest", "example": "Communities with better storage and local crops handle the hungry gap much more easily.", "stress": "the HUN-gry GAP"},
+        {"chunk": "from the infinitesimally small to the astronomically large", "color": "emerald", "meaning": "Covering everything from tiny details to massive global scale.", "upgrade": "from very small things to very big things", "example": "Environmental science looks at systems from the infinitesimally small to the astronomically large.", "stress": "from the in-fin-i-TES-i-mal-ly SMALL to the as-tro-NOM-i-cal-ly LARGE"}
+      ],
+      "model": {
+        "question": "How can cities prepare for future challenges?",
+        "answer": "Cities need long-term planning so they aren't sleepwalking into a nightmare of overcrowding and environmental stress. Many towns are ill-equipped to cope with sudden climate shifts, which can even affect food reliability during periods like the hungry gap. Good planning looks from the infinitesimally small to the astronomically large, linking local habits to big-picture sustainability."
+      },
+      "tasks": [
+        {
+          "id": "u5-reading",
+          "skill": "reading",
+          "title": "Short-Term vs. Long-Term Risk",
+          "type": "open",
+          "mode": "write",
+          "instructions": "Answer: (1) What happens when cities ignore long-term planning? (2) What is the hungry gap in your own words? (3) How does the text connect small actions to big global issues?",
+          "minWords": 30,
+          "maxWords": 140,
+          "targetChunks": ["sleepwalking into a nightmare", "ill-equipped to cope with", "the hungry gap", "from the infinitesimally small to the astronomically large"],
+          "minChunks": 1,
+          "reference": "(1) Communities risk sleepwalking into a nightmare: everyday problems suddenly become crises; infrastructure is ill-equipped for extreme weather, population growth, supply disruption. (2) The period when stored food runs low before the new harvest. (3) By thinking across scales — tiny everyday choices like waste sorting are linked to huge trends like climate and urban growth.",
+          "requirements": ["Answer all 3 questions", "Question 2 must be paraphrased, not copied"]
+        },
+        {
+          "id": "u5-listening",
+          "skill": "listening",
+          "title": "Preparing Communities",
+          "type": "gapfill",
+          "instructions": "Listen to the discussion between an environmental student and a city planner. Fill in the blanks with 1–3 words from what you hear.",
+          "dialogue": [
+            {"speaker": "A", "text": "In my research, the scary part is that some areas are simply not ready to handle sudden climate challenges, like floods or heatwaves."},
+            {"speaker": "B", "text": "I agree. Our drainage was designed fifty years ago, so it's ill-equipped to cope with storms like the ones we see now."},
+            {"speaker": "A", "text": "So what's the answer?"},
+            {"speaker": "B", "text": "Long-term planning. It helps protect communities and resources, so we're not sleepwalking into a nightmare."}
+          ],
+          "items": [
+            {"before": "Some areas are not ready to handle sudden", "after": "challenges.", "accepted": ["climate"]},
+            {"before": "Long-term", "after": "helps protect communities and resources.", "accepted": ["planning"]}
+          ]
+        },
+        {
+          "id": "u5-pron",
+          "skill": "pronunciation",
+          "title": "Multi-Word Stress & Pacing",
+          "type": "pronunciation",
+          "instructions": "Practice clear stress and steady pacing on these phrases.",
+          "items": [
+            {"text": "ill-equipped to cope with", "stress": "ILL-e-QUIPPED to COPE with", "tip": "Link \"cope with\""},
+            {"text": "the hungry gap", "stress": "the HUN-gry GAP", "tip": "\"the\" is weak: thuh"},
+            {"text": "from the infinitesimally small to the astronomically large", "stress": "from the in-fin-i-TES-i-mal-ly SMALL to the as-tro-NOM-i-cal-ly LARGE", "tip": "Slow down — steady pacing"},
+            {"text": "sleepwalking into a nightmare", "stress": "SLEEP-walk-ing in-to a NIGHT-mare", "tip": "Link \"into a\" → in-tuh-wa"}
+          ]
+        },
+        {
+          "id": "u5-grammar",
+          "skill": "grammar",
+          "title": "Future Risk & Possibility",
+          "type": "gapfill",
+          "instructions": "Complete the sentences using if, unless, might, could, or is/are likely to.",
+          "items": [
+            {"before": "Cities", "after": "face serious problems unless they plan for population growth.", "options": ["could", "unless", "if", "is likely to"], "accepted": ["could", "might", "are likely to", "may", "will"]},
+            {"before": "Cities could face serious problems", "after": "they plan for population growth.", "options": ["if", "unless", "might", "could"], "accepted": ["unless"]},
+            {"before": "If local food storage is weak, communities", "after": "struggle during the hungry gap.", "options": ["might", "unless", "if", "is likely to"], "accepted": ["might", "could", "are likely to", "may", "will"]},
+            {"before": "Older systems", "after": "be ill-equipped to cope with extreme weather.", "options": ["might", "unless", "if", "is likely to"], "accepted": ["might", "could", "may"]}
+          ]
+        },
+        {
+          "id": "u5-vocab",
+          "skill": "vocabulary",
+          "title": "Micro-to-Macro Scale Ladder",
+          "type": "rewrite",
+          "instructions": "Build a 3-step scale ladder from small to large using at least 2 target chunks.",
+          "items": [
+            {"from": "Step 1 — Small / Everyday", "hint": "e.g. waste sorting at home…"},
+            {"from": "Step 2 — Local / Community", "hint": "e.g. drainage, food storage…"},
+            {"from": "Step 3 — Big / Long-Term Future", "hint": "e.g. climate, urban growth…"}
+          ],
+          "targetChunks": ["sleepwalking into a nightmare", "ill-equipped to cope with", "the hungry gap", "from the infinitesimally small to the astronomically large"],
+          "minChunks": 2
+        },
+        {
+          "id": "u5-speaking",
+          "skill": "speaking",
+          "title": "Part 3 Abstract Discussion",
+          "type": "open",
+          "mode": "speak",
+          "seconds": 90,
+          "instructions": "Answer in 60–90 seconds: “How can cities prepare for future environmental challenges?” and “Why is long-term planning important for communities?” Use at least 2 chunks.",
+          "minWords": 90,
+          "maxWords": 230,
+          "targetChunks": ["sleepwalking into a nightmare", "ill-equipped to cope with", "the hungry gap", "from the infinitesimally small to the astronomically large"],
+          "minChunks": 2,
+          "requirements": ["Abstract analysis, not personal anecdotes only", "Answer both questions", "Discuss scale or systemic risk", "At least 2 target chunks"]
+        },
+        {
+          "id": "u5-writing",
+          "skill": "writing",
+          "title": "Future-Ready Communities",
+          "type": "open",
+          "mode": "write",
+          "instructions": "Write a 140–160 word paragraph about one future challenge for growing towns or food systems and how communities can prepare better. Include at least 3 target chunks and 1 future possibility structure (if / unless / might / could / is likely to).",
+          "minWords": 140,
+          "maxWords": 160,
+          "targetChunks": ["sleepwalking into a nightmare", "ill-equipped to cope with", "the hungry gap", "from the infinitesimally small to the astronomically large"],
+          "minChunks": 3,
+          "requiredAny": [{"label": "future possibility structure", "words": ["if", "unless", "might", "could", "is likely to", "are likely to"]}],
+          "requirements": ["140–160 words", "One challenge + how to prepare", "At least 3 target chunks", "1 future possibility structure"]
+        }
+      ]
+    }
+  ],
+  "video": {
+    "id": "final",
+    "youtubeId": "YWqU_QwCYCQ",
+    "title": "Final Lab: Real Speaking in Action",
+    "subtitle": "Watch a real speaking-test style answer, then analyse how the speaker uses chunks, contrast, nuance and structure.",
+    "groups": [
+      {
+        "title": "Language Focus",
+        "questions": [
+          {
+            "id": "v-q1",
+            "label": "City vs. Nature Contrast",
+            "question": "How does she contrast busy cities with peaceful places when talking about travel and Bangkok/Krabi?",
+            "timestamps": [5],
+            "focus": ["Contrast between a busy city (Bangkok) and a calm, natural place (Krabi)", "Contrast language: while / whereas / on the other hand / compared to", "Sensory or atmosphere words for each place", "Unit 1 chunks: a concrete jungle, speak to the human soul, take stock of the surroundings"]
+          },
+          {
+            "id": "v-q2",
+            "label": "Everyday & Online Shopping Chunks",
+            "question": "What phrases does she use to describe casual weekend screen time, comparing yourself to others' highlight reels, or buying from small businesses on Etsy?",
+            "timestamps": [279, 342, 381],
+            "focus": ["Casual / relaxed weekend screen time (04:39)", "Comparing yourself to other people's \"highlight reels\" on social media (05:42)", "Supporting small businesses / independent sellers on Etsy (06:21)", "Ability to quote or paraphrase natural chunks and explain their meaning"]
+          },
+          {
+            "id": "v-q3",
+            "label": "Nuance & Scale",
+            "question": "How does she express partial agreement or limits—such as saying something isn't 100% online, or leaving room for small exceptions?",
+            "timestamps": [738],
+            "focus": ["Partial agreement / hedging: not 100%, to some extent, I don't think it will completely…", "Leaving room for exceptions: apart from, except for, there will always be some…", "Why hedging sounds more natural and higher-band than absolute statements", "Unit 4/5 nuance: deep down, by and large, scale language"]
+          }
+        ]
+      },
+      {
+        "title": "Exam Structure",
+        "questions": [
+          {
+            "id": "v-q4",
+            "label": "Part 1 — Personal & Routine",
+            "question": "When asked if she prefers a city break or a beach holiday, how does she move from a direct choice to her personal background and reasons?",
+            "timestamps": [48],
+            "focus": ["A direct answer first (her choice)", "Then personal background / experience", "Then reasons with an example", "Part 1 opening frame: answer → extend → example (Unit 1 3-layer opening)"]
+          },
+          {
+            "id": "v-q5",
+            "label": "Part 2 — Long Turn on Online Shopping",
+            "question": "When describing a recent purchase from Etsy, what key details does she cover—what the site is, what she bought, why it suited her, and why she liked the seller?",
+            "timestamps": [381],
+            "focus": ["What Etsy is (marketplace for handmade / small independent sellers)", "What she bought", "Why it suited her", "Why she liked the seller", "Part 2 narrative arc (Unit 3): hook → details → reasons → evaluation"]
+          },
+          {
+            "id": "v-q6",
+            "label": "Part 3 — Abstract & Future Questions",
+            "question": "When asked whether shopping malls will stay popular or whether businesses will move online, how does she weigh different places, weather, or business vs. customer perspectives?",
+            "timestamps": [669, 738],
+            "focus": ["Weighing different places / countries", "Weather as a factor for malls staying popular", "Business perspective vs. customer perspective", "Balanced prediction rather than a yes/no answer (Unit 5 Part 3 abstract analysis)"]
+          }
+        ]
+      }
+    ]
+  }
+}
