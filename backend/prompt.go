@@ -15,7 +15,7 @@ Scoring:
 - Be honest but supportive: a B1+ learner who follows the task well should land around 60-75.
 
 Errors ("errors"): list every real mistake that matters, most important first (max 10). For each:
-- "quote": the exact fragment copied verbatim from the learner's answer (empty string only for whole-answer issues such as a missing requirement),
+- "quote": the exact fragment copied verbatim from the learner's answer — one contiguous piece of text, no ellipses or merged parts, keep it short (2-8 words); empty string only for whole-answer issues such as a missing requirement,
 - "type": one of grammar | vocabulary | chunk | collocation | spelling | punctuation | coherence | task | pronunciation,
 - "explanation": why it is wrong / weak,
 - "correction": the corrected or upgraded English version of that fragment.
