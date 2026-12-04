@@ -61,13 +61,13 @@ type GeminiGrader struct {
 func newGeminiGrader() *GeminiGrader {
 	model := os.Getenv("GEMINI_MODEL")
 	if model == "" {
-		model = "gemini-flash-latest"
+		model = "gemini-flash-lite-latest"
 	}
 	thinkingBudget := 512
 	if v, err := strconv.Atoi(os.Getenv("GEMINI_THINKING_BUDGET")); err == nil && v >= 0 {
 		thinkingBudget = v
 	}
-	fallbacks := []string{"gemini-flash-lite-latest", "gemini-2.5-flash"}
+	fallbacks := []string{"gemini-flash-latest"}
 	if v, ok := os.LookupEnv("GEMINI_FALLBACK_MODELS"); ok {
 		fallbacks = nil
 		for _, m := range strings.Split(v, ",") {
@@ -238,7 +238,7 @@ func retryable(err error) bool {
 // generateWithFallback tries the main model, then each fallback model, each with its own time limit.
 func (g *GeminiGrader) generateWithFallback(ctx context.Context, brief string) (geminiResponse, error) {
 	models := append([]string{g.model}, g.fallbacks...)
-	var lastErr error
+	var firstErr, lastErr error
 	for _, model := range models {
 		if ctx.Err() != nil {
 			break
@@ -260,9 +260,17 @@ func (g *GeminiGrader) generateWithFallback(ctx context.Context, brief string) (
 			return gr, nil
 		}
 		lastErr = err
+		if firstErr == nil {
+			firstErr = err
+		}
 		if !retryable(err) {
 			break
 		}
+	}
+	// A missing fallback model (404) is less informative than why the main model failed.
+	var ae *geminiAPIError
+	if errors.As(lastErr, &ae) && ae.Code == 404 && firstErr != nil {
+		return geminiResponse{}, firstErr
 	}
 	return geminiResponse{}, lastErr
 }

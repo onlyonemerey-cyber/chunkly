@@ -10,6 +10,6 @@ services:
       - key: GEMINI_API_KEY
         sync: false        # set in the Render dashboard (optional)
       - key: GEMINI_MODEL
-        value: gemini-flash-latest
+        value: gemini-flash-lite-latest
       - key: AI_CHECKS_PER_HOUR
         value: "40"
