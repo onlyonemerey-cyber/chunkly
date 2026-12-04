@@ -7,9 +7,11 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -47,10 +49,11 @@ var geminiSchema = map[string]any{
 }
 
 type GeminiGrader struct {
-	apiKey  string
-	model   string
-	baseURL string
-	http    *http.Client
+	apiKey         string
+	model          string
+	baseURL        string
+	http           *http.Client
+	thinkingBudget int
 }
 
 func newGeminiGrader() *GeminiGrader {
@@ -58,11 +61,16 @@ func newGeminiGrader() *GeminiGrader {
 	if model == "" {
 		model = "gemini-flash-latest"
 	}
+	thinkingBudget := 512
+	if v, err := strconv.Atoi(os.Getenv("GEMINI_THINKING_BUDGET")); err == nil && v >= 0 {
+		thinkingBudget = v
+	}
 	return &GeminiGrader{
-		apiKey:  os.Getenv("GEMINI_API_KEY"),
-		model:   model,
-		baseURL: "https://generativelanguage.googleapis.com/v1beta",
-		http:    &http.Client{Timeout: 120 * time.Second},
+		apiKey:         os.Getenv("GEMINI_API_KEY"),
+		model:          model,
+		baseURL:        "https://generativelanguage.googleapis.com/v1beta",
+		http:           &http.Client{Timeout: 60 * time.Second},
+		thinkingBudget: thinkingBudget,
 	}
 }
 
@@ -89,45 +97,18 @@ type geminiResponse struct {
 func (g *GeminiGrader) Evaluate(ctx context.Context, t *GradableTask, req EvalRequest) (Evaluation, error) {
 	wc := len(words(req.Answer))
 	used, _ := detectChunks(req.Answer, t.TargetChunks)
+	brief := buildTaskBrief(t, req, wc, used)
 
-	body, _ := json.Marshal(map[string]any{
-		"systemInstruction": map[string]any{"parts": []map[string]string{{"text": systemPrompt}}},
-		"contents": []map[string]any{{
-			"role":  "user",
-			"parts": []map[string]string{{"text": buildTaskBrief(t, req, wc, used)}},
-		}},
-		"generationConfig": map[string]any{
-			"responseMimeType": "application/json",
-			"responseSchema":   geminiSchema,
-			"temperature":      0.3,
-			"maxOutputTokens":  8192,
-		},
-	})
-
-	url := fmt.Sprintf("%s/models/%s:generateContent", g.baseURL, g.model)
-	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
+	start := time.Now()
+	gr, err := g.generate(ctx, brief, true)
+	var ae *geminiAPIError
+	if errors.As(err, &ae) && ae.Code == 400 && strings.Contains(strings.ToLower(ae.Message), "thinking") {
+		// This model does not accept a thinking budget — retry without it.
+		gr, err = g.generate(ctx, brief, false)
+	}
+	log.Printf("gemini %s: %v (err=%v)", g.model, time.Since(start).Round(time.Millisecond), err)
 	if err != nil {
 		return Evaluation{}, err
-	}
-	httpReq.Header.Set("Content-Type", "application/json")
-	httpReq.Header.Set("x-goog-api-key", g.apiKey) // header, not query string, so the key never lands in URL logs
-
-	resp, err := g.http.Do(httpReq)
-	if err != nil {
-		return Evaluation{}, fmt.Errorf("gemini request: %w", err)
-	}
-	defer resp.Body.Close()
-	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 2<<20))
-
-	var gr geminiResponse
-	if err := json.Unmarshal(raw, &gr); err != nil {
-		return Evaluation{}, fmt.Errorf("gemini: HTTP %d, unreadable body", resp.StatusCode)
-	}
-	if gr.Error != nil {
-		return Evaluation{}, &geminiAPIError{Code: gr.Error.Code, Status: gr.Error.Status, Message: gr.Error.Message}
-	}
-	if resp.StatusCode != http.StatusOK {
-		return Evaluation{}, &geminiAPIError{Code: resp.StatusCode}
 	}
 	if gr.PromptFeedback.BlockReason != "" {
 		return Evaluation{}, fmt.Errorf("gemini blocked the prompt: %s", gr.PromptFeedback.BlockReason)
@@ -153,6 +134,51 @@ func (g *GeminiGrader) Evaluate(ctx context.Context, t *GradableTask, req EvalRe
 	ev.WordCount = wc
 	ev.Score = clamp(ev.Score, 0, 100)
 	return ev, nil
+}
+
+func (g *GeminiGrader) generate(ctx context.Context, brief string, withThinking bool) (geminiResponse, error) {
+	cfg := map[string]any{
+		"responseMimeType": "application/json",
+		"responseSchema":   geminiSchema,
+		"temperature":      0.3,
+		"maxOutputTokens":  4096,
+	}
+	if withThinking {
+		// Cap reasoning so grading stays fast; unbounded "thinking" caused 2-minute hangs.
+		cfg["thinkingConfig"] = map[string]any{"thinkingBudget": g.thinkingBudget}
+	}
+	body, _ := json.Marshal(map[string]any{
+		"systemInstruction": map[string]any{"parts": []map[string]string{{"text": systemPrompt}}},
+		"contents":          []map[string]any{{"role": "user", "parts": []map[string]string{{"text": brief}}}},
+		"generationConfig":  cfg,
+	})
+
+	var gr geminiResponse
+	url := fmt.Sprintf("%s/models/%s:generateContent", g.baseURL, g.model)
+	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
+	if err != nil {
+		return gr, err
+	}
+	httpReq.Header.Set("Content-Type", "application/json")
+	httpReq.Header.Set("x-goog-api-key", g.apiKey) // header, not query string, so the key never lands in URL logs
+
+	resp, err := g.http.Do(httpReq)
+	if err != nil {
+		return gr, fmt.Errorf("gemini request: %w", err)
+	}
+	defer resp.Body.Close()
+	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 2<<20))
+
+	if err := json.Unmarshal(raw, &gr); err != nil {
+		return gr, fmt.Errorf("gemini: HTTP %d, unreadable body", resp.StatusCode)
+	}
+	if gr.Error != nil {
+		return gr, &geminiAPIError{Code: gr.Error.Code, Status: gr.Error.Status, Message: gr.Error.Message}
+	}
+	if resp.StatusCode != http.StatusOK {
+		return gr, &geminiAPIError{Code: resp.StatusCode}
+	}
+	return gr, nil
 }
 
 type geminiAPIError struct {

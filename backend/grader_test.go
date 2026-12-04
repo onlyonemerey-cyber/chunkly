@@ -75,3 +75,26 @@ func TestGeminiAPIError(t *testing.T) {
 }
 
 func mustJSON(v any) []byte { b, _ := json.Marshal(v); return b }
+
+func TestGeminiRetriesWithoutThinking(t *testing.T) {
+	calls := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls++
+		b, _ := io.ReadAll(r.Body)
+		if strings.Contains(string(b), "thinkingConfig") {
+			w.WriteHeader(400)
+			_, _ = w.Write([]byte(`{"error":{"code":400,"message":"Thinking budget is not supported for this model.","status":"INVALID_ARGUMENT"}}`))
+			return
+		}
+		ev := `{"score":60,"level":"B1","summary":"s","strengths":[],"criteria":[],"errors":[],"chunksUsed":[],"chunksMissing":[],"improved":"","tips":[]}`
+		out, _ := json.Marshal(map[string]any{"candidates": []map[string]any{{"content": map[string]any{"parts": []map[string]any{{"text": ev}}}}}})
+		_, _ = w.Write(out)
+	}))
+	defer srv.Close()
+	tasks, _ := loadTasks()
+	g := &GeminiGrader{apiKey: "k", model: "m", baseURL: srv.URL, http: srv.Client(), thinkingBudget: 512}
+	ev, err := g.Evaluate(context.Background(), tasks["u1-writing"], EvalRequest{Answer: "hello world"})
+	if err != nil || ev.Score != 60 || calls != 2 {
+		t.Fatalf("err=%v score=%d calls=%d", err, ev.Score, calls)
+	}
+}
