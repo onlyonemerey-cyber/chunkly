@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Clapperboard, Cpu, Flame, LayoutDashboard, Menu, Puzzle, RotateCcw, Sparkles, X, Zap } from 'lucide-react'
+import { BookOpen, Clapperboard, Cpu, Flame, LayoutDashboard, Menu, Puzzle, RotateCcw, Sparkles, X, Zap } from 'lucide-react'
 import type { Course } from './types'
 import { fetchCourse, fetchEngine, resetProgress, setLang, t, useStore, xpFor } from './lib'
 import Home, { Ring, unitProgress } from './components/Home'
@@ -36,6 +36,9 @@ export default function App() {
     fetchEngine().then(setEngine)
   }, [])
   useEffect(() => setMenu(false), [path])
+  useEffect(() => {
+    document.body.style.overflow = menu ? 'hidden' : ''
+  }, [menu])
 
   if (error) return <div className="center"><h2>⚠️ {error}</h2><p className="muted">Is the Go server running on :8080?</p></div>
   if (!course) return <div className="center"><div className="loader" /></div>
@@ -106,7 +109,16 @@ export default function App() {
         </div>
       </aside>
 
+      {menu && <div className="backdrop" onClick={() => setMenu(false)} />}
+
       <main className="main">{page}</main>
+
+      <nav className="bottom-nav">
+        <a className={path === '/' ? 'on' : ''} href="#/"><LayoutDashboard size={21} /><span>{t(lang, 'Home', 'Главная')}</span></a>
+        <button className={unit || menu ? 'on' : ''} onClick={() => setMenu((m) => !m)}><BookOpen size={21} /><span>{t(lang, 'Modules', 'Модули')}</span></button>
+        <a className={path === '/bank' ? 'on' : ''} href="#/bank"><Puzzle size={21} /><span>Chunks</span></a>
+        <a className={path === '/video' ? 'on' : ''} href="#/video"><Clapperboard size={21} /><span>{t(lang, 'Video', 'Видео')}</span></a>
+      </nav>
     </div>
   )
 }
