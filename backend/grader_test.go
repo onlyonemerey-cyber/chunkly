@@ -98,3 +98,25 @@ func TestGeminiRetriesWithoutThinking(t *testing.T) {
 		t.Fatalf("err=%v score=%d calls=%d", err, ev.Score, calls)
 	}
 }
+
+func TestGeminiFallsBackToNextModel(t *testing.T) {
+	var seen []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		seen = append(seen, r.URL.Path)
+		if strings.Contains(r.URL.Path, "main-model") {
+			w.WriteHeader(503)
+			_, _ = w.Write([]byte(`{"error":{"code":503,"message":"The model is overloaded.","status":"UNAVAILABLE"}}`))
+			return
+		}
+		ev := `{"score":77,"level":"B2","summary":"s","strengths":[],"criteria":[],"errors":[],"chunksUsed":[],"chunksMissing":[],"improved":"","tips":[]}`
+		out, _ := json.Marshal(map[string]any{"candidates": []map[string]any{{"content": map[string]any{"parts": []map[string]any{{"text": ev}}}}}})
+		_, _ = w.Write(out)
+	}))
+	defer srv.Close()
+	tasks, _ := loadTasks()
+	g := &GeminiGrader{apiKey: "k", model: "main-model", fallbacks: []string{"backup-model"}, baseURL: srv.URL, http: srv.Client(), attemptTimeout: 5e9}
+	ev, err := g.Evaluate(context.Background(), tasks["u1-writing"], EvalRequest{Answer: "hello world"})
+	if err != nil || ev.Score != 77 || len(seen) != 2 || !strings.Contains(seen[1], "backup-model") {
+		t.Fatalf("err=%v score=%d seen=%v", err, ev.Score, seen)
+	}
+}

@@ -26,6 +26,8 @@ cd backend && go run .
 |---|---|---|
 | `GEMINI_API_KEY` | — | Включает ИИ-оценку через Google Gemini |
 | `GEMINI_MODEL` | `gemini-flash-latest` | Модель-оценщик (любая модель Gemini API) |
+| `GEMINI_FALLBACK_MODELS` | `gemini-flash-lite-latest,gemini-2.5-flash` | Запасные модели, если основная перегружена или не ответила за 25 с |
+| `GEMINI_THINKING_BUDGET` | `512` | Лимит «размышлений» модели (токены); меньше — быстрее |
 | `AI_CHECKS_PER_HOUR` | `40` | Лимит ИИ-проверок в час с одного IP |
 | `CHUNKLY_OFFLINE` | — | `1` = принудительно офлайн-оценка |
 | `ADDR` | `:8080` | Адрес сервера |

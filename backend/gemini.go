@@ -51,6 +51,8 @@ var geminiSchema = map[string]any{
 type GeminiGrader struct {
 	apiKey         string
 	model          string
+	fallbacks      []string // tried in order when the main model is overloaded or slow
+	attemptTimeout time.Duration
 	baseURL        string
 	http           *http.Client
 	thinkingBudget int
@@ -65,7 +67,18 @@ func newGeminiGrader() *GeminiGrader {
 	if v, err := strconv.Atoi(os.Getenv("GEMINI_THINKING_BUDGET")); err == nil && v >= 0 {
 		thinkingBudget = v
 	}
+	fallbacks := []string{"gemini-flash-lite-latest", "gemini-2.5-flash"}
+	if v, ok := os.LookupEnv("GEMINI_FALLBACK_MODELS"); ok {
+		fallbacks = nil
+		for _, m := range strings.Split(v, ",") {
+			if m = strings.TrimSpace(m); m != "" && m != model {
+				fallbacks = append(fallbacks, m)
+			}
+		}
+	}
 	return &GeminiGrader{
+		fallbacks:      fallbacks,
+		attemptTimeout: 25 * time.Second,
 		apiKey:         os.Getenv("GEMINI_API_KEY"),
 		model:          model,
 		baseURL:        "https://generativelanguage.googleapis.com/v1beta",
@@ -99,14 +112,7 @@ func (g *GeminiGrader) Evaluate(ctx context.Context, t *GradableTask, req EvalRe
 	used, _ := detectChunks(req.Answer, t.TargetChunks)
 	brief := buildTaskBrief(t, req, wc, used)
 
-	start := time.Now()
-	gr, err := g.generate(ctx, brief, true)
-	var ae *geminiAPIError
-	if errors.As(err, &ae) && ae.Code == 400 && strings.Contains(strings.ToLower(ae.Message), "thinking") {
-		// This model does not accept a thinking budget — retry without it.
-		gr, err = g.generate(ctx, brief, false)
-	}
-	log.Printf("gemini %s: %v (err=%v)", g.model, time.Since(start).Round(time.Millisecond), err)
+	gr, err := g.generateWithFallback(ctx, brief)
 	if err != nil {
 		return Evaluation{}, err
 	}
@@ -136,7 +142,7 @@ func (g *GeminiGrader) Evaluate(ctx context.Context, t *GradableTask, req EvalRe
 	return ev, nil
 }
 
-func (g *GeminiGrader) generate(ctx context.Context, brief string, withThinking bool) (geminiResponse, error) {
+func (g *GeminiGrader) generate(ctx context.Context, model, brief string, withThinking bool) (geminiResponse, error) {
 	cfg := map[string]any{
 		"responseMimeType": "application/json",
 		"responseSchema":   geminiSchema,
@@ -154,7 +160,7 @@ func (g *GeminiGrader) generate(ctx context.Context, brief string, withThinking 
 	})
 
 	var gr geminiResponse
-	url := fmt.Sprintf("%s/models/%s:generateContent", g.baseURL, g.model)
+	url := fmt.Sprintf("%s/models/%s:generateContent", g.baseURL, model)
 	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
 	if err != nil {
 		return gr, err
@@ -217,4 +223,46 @@ func publicReason(err error) string {
 	default:
 		return "Gemini response could not be read"
 	}
+}
+
+// retryable reports whether another model might succeed where this one failed.
+func retryable(err error) bool {
+	var ae *geminiAPIError
+	if errors.As(err, &ae) {
+		return ae.Code == 429 || ae.Code == 404 || ae.Code >= 500
+	}
+	var ne net.Error
+	return errors.Is(err, context.DeadlineExceeded) || (errors.As(err, &ne) && ne.Timeout())
+}
+
+// generateWithFallback tries the main model, then each fallback model, each with its own time limit.
+func (g *GeminiGrader) generateWithFallback(ctx context.Context, brief string) (geminiResponse, error) {
+	models := append([]string{g.model}, g.fallbacks...)
+	var lastErr error
+	for _, model := range models {
+		if ctx.Err() != nil {
+			break
+		}
+		start := time.Now()
+		attemptCtx, cancel := context.WithCancel(ctx)
+		if g.attemptTimeout > 0 {
+			attemptCtx, cancel = context.WithTimeout(ctx, g.attemptTimeout)
+		}
+		gr, err := g.generate(attemptCtx, model, brief, true)
+		var ae *geminiAPIError
+		if errors.As(err, &ae) && ae.Code == 400 && strings.Contains(strings.ToLower(ae.Message), "thinking") {
+			// This model does not accept a thinking budget — retry without it.
+			gr, err = g.generate(attemptCtx, model, brief, false)
+		}
+		cancel()
+		log.Printf("gemini %s: %v (err=%v)", model, time.Since(start).Round(time.Millisecond), err)
+		if err == nil {
+			return gr, nil
+		}
+		lastErr = err
+		if !retryable(err) {
+			break
+		}
+	}
+	return geminiResponse{}, lastErr
 }
