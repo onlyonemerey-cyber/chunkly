@@ -87,7 +87,12 @@ func main() {
 			log.Printf("grader error: %v", err)
 			// Graceful degradation: still give the learner feedback.
 			ev = offlineEvaluate(t, req)
-			ev.Summary = "AI grader unavailable right now — showing quick rule-based feedback. " + ev.Summary
+			reason := publicReason(err)
+			if req.Lang == "ru" {
+				ev.Summary = "ИИ-проверка сейчас недоступна (" + reason + ") — показана быстрая проверка по правилам."
+			} else {
+				ev.Summary = "AI check unavailable right now (" + reason + ") — showing quick rule-based feedback."
+			}
 		}
 		writeJSON(w, 200, ev)
 	})

@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"os"
 	"strings"
@@ -122,10 +124,10 @@ func (g *GeminiGrader) Evaluate(ctx context.Context, t *GradableTask, req EvalRe
 		return Evaluation{}, fmt.Errorf("gemini: HTTP %d, unreadable body", resp.StatusCode)
 	}
 	if gr.Error != nil {
-		return Evaluation{}, fmt.Errorf("gemini API error %d %s: %s", gr.Error.Code, gr.Error.Status, gr.Error.Message)
+		return Evaluation{}, &geminiAPIError{Code: gr.Error.Code, Status: gr.Error.Status, Message: gr.Error.Message}
 	}
 	if resp.StatusCode != http.StatusOK {
-		return Evaluation{}, fmt.Errorf("gemini: HTTP %d", resp.StatusCode)
+		return Evaluation{}, &geminiAPIError{Code: resp.StatusCode}
 	}
 	if gr.PromptFeedback.BlockReason != "" {
 		return Evaluation{}, fmt.Errorf("gemini blocked the prompt: %s", gr.PromptFeedback.BlockReason)
@@ -151,4 +153,42 @@ func (g *GeminiGrader) Evaluate(ctx context.Context, t *GradableTask, req EvalRe
 	ev.WordCount = wc
 	ev.Score = clamp(ev.Score, 0, 100)
 	return ev, nil
+}
+
+type geminiAPIError struct {
+	Code    int
+	Status  string
+	Message string
+}
+
+func (e *geminiAPIError) Error() string {
+	return fmt.Sprintf("gemini API error %d %s: %s", e.Code, e.Status, e.Message)
+}
+
+// publicReason turns a grader error into a short, safe explanation for learners.
+func publicReason(err error) string {
+	var ae *geminiAPIError
+	var ne net.Error
+	switch {
+	case errors.As(err, &ae):
+		msg := strings.ToLower(ae.Message)
+		switch {
+		case ae.Code == 429:
+			return "Gemini quota exceeded (free tier limit)"
+		case strings.Contains(msg, "api key") || ae.Code == 401 || ae.Code == 403:
+			return "Gemini rejected the API key"
+		case ae.Code == 404:
+			return "Gemini model not found — check GEMINI_MODEL"
+		case ae.Code == 400:
+			return "Gemini rejected the request (400)"
+		case ae.Code >= 500:
+			return "Gemini is temporarily overloaded"
+		default:
+			return fmt.Sprintf("Gemini error %d", ae.Code)
+		}
+	case errors.Is(err, context.DeadlineExceeded) || (errors.As(err, &ne) && ne.Timeout()):
+		return "Gemini took too long to answer"
+	default:
+		return "Gemini response could not be read"
+	}
 }
