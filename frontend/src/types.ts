@@ -83,7 +83,7 @@ export interface Evaluation {
   chunksMissing: string[]
   improved: string
   tips: string[]
-  engine: 'claude' | 'offline'
+  engine: 'gemini' | 'offline'
   wordCount: number
 }
 

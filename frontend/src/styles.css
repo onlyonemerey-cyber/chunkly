@@ -58,7 +58,7 @@ a { color: inherit; text-decoration: none; }
 .final-link { background: linear-gradient(90deg, rgba(244, 114, 182, 0.18), transparent); }
 .side-foot { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
 .engine-badge { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; padding: 7px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); }
-.engine-badge.claude { color: #c4b5fd; border-color: rgba(167, 139, 250, 0.35); }
+.engine-badge.ai { color: #c4b5fd; border-color: rgba(167, 139, 250, 0.35); }
 .link-btn { background: none; border: 0; color: var(--muted); font-size: 12.5px; display: inline-flex; gap: 6px; align-items: center; padding: 0; }
 .link-btn:hover { color: #fff; }
 
@@ -275,7 +275,7 @@ textarea.answer:focus { border-color: var(--skill, var(--primary)); box-shadow: 
 .fb-head { display: flex; gap: 18px; align-items: center; }
 .fb-badges { display: flex; gap: 8px; flex-wrap: wrap; }
 .pill.level { color: #a78bfa; }
-.pill.engine.claude { color: #c4b5fd; border-color: rgba(167, 139, 250, 0.4); }
+.pill.engine.ai { color: #c4b5fd; border-color: rgba(167, 139, 250, 0.4); }
 .fb-summary { margin: 8px 0 0; color: #dfe4f5; }
 .criteria { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .criterion { background: rgba(0, 0, 0, 0.18); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 7px; }

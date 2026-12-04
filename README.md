@@ -1,14 +1,15 @@
 # 🧩 Chunkly — Chunks in Motion (B1+)
 
-Интерактивная платформа по PDF-портфолио *Chunks in Motion*: 5 модулей × 7 навыков (Reading, Listening, Pronunciation, Grammar, Vocabulary, Speaking, Writing), Chunk Bank и финальный видео-модуль с вопросами. Открытые ответы (письмо, речь, перефразирование, вопросы по видео) оценивает ИИ (Claude): балл, CEFR, критерии, подсветка ошибок прямо в тексте, исправления, улучшенная версия и советы.
+Интерактивная платформа по PDF-портфолио *Chunks in Motion*: 5 модулей × 7 навыков (Reading, Listening, Pronunciation, Grammar, Vocabulary, Speaking, Writing), Chunk Bank и финальный видео-модуль с вопросами. Открытые ответы (письмо, речь, перефразирование, вопросы по видео) оценивает ИИ (Google Gemini): балл, CEFR, критерии, подсветка ошибок прямо в тексте, исправления, улучшенная версия и советы.
 
-**Стек:** React 19 + TypeScript + Vite (frontend) · Go 1.22+ `net/http` + официальный Anthropic Go SDK (backend).
+**Стек:** React 19 + TypeScript + Vite (frontend) · Go `net/http` без внешних зависимостей + Gemini REST API (backend).
 
 ## Запуск
 
 ```bash
 # 1. Ключ для ИИ-оценки (без него работает офлайн-проверка по правилам)
-export ANTHROPIC_API_KEY=sk-ant-...        # PowerShell: $env:ANTHROPIC_API_KEY="sk-ant-..."
+export GEMINI_API_KEY=...        # PowerShell: $env:GEMINI_API_KEY="..."
+# Бесплатный ключ: https://aistudio.google.com/apikey
 
 # 2. Сборка фронтенда
 cd frontend && npm install && npm run build && cd ..
@@ -23,26 +24,30 @@ cd backend && go run .
 
 | Переменная | По умолчанию | Назначение |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | — | Включает ИИ-оценку через Claude |
-| `CLAUDE_MODEL` | `claude-opus-5-5` | Модель-оценщик |
-| `CLAUDE_EFFORT` | `medium` | `low` — быстрее/дешевле, `high` — тщательнее |
+| `GEMINI_API_KEY` | — | Включает ИИ-оценку через Google Gemini |
+| `GEMINI_MODEL` | `gemini-flash-latest` | Модель-оценщик (любая модель Gemini API) |
+| `AI_CHECKS_PER_HOUR` | `40` | Лимит ИИ-проверок в час с одного IP |
 | `CHUNKLY_OFFLINE` | — | `1` = принудительно офлайн-оценка |
 | `ADDR` | `:8080` | Адрес сервера |
 
-Если Claude временно недоступен, сервер автоматически отдаёт офлайн-оценку (поиск чанков, лимиты слов, запрещённые слова, типичные ошибки). Запросы к Claude идут с серверным fallback (`fallbacks: "default"`) на случай отказа модели.
+Если Gemini недоступен (нет ключа, исчерпана бесплатная квота, ошибка сети), сервер автоматически отдаёт офлайн-оценку (поиск чанков, лимиты слов, запрещённые слова, типичные ошибки).
+
+> На бесплатном тарифе Gemini API Google может использовать запросы (ответы учеников) для улучшения своих продуктов. Если это важно — подключите платный тариф в Google AI Studio.
 
 ## API
 
 - `GET /api/course` — весь контент курса (`backend/data/course.json`)
 - `POST /api/evaluate` — `{ "taskId": "u1-writing", "answer": "...", "lang": "en"|"ru", "durationSec": 0 }` → оценка
-- `GET /api/health` — `{ engine: "claude" | "offline" }`
+- `GET /api/health` — `{ engine: "gemini" | "offline" }`
 
 ## Структура
 
 ```
 backend/
   main.go          HTTP-сервер, раздача фронтенда
-  claude.go        ИИ-оценщик (Claude, structured JSON output)
+  gemini.go        ИИ-оценщик (Gemini REST API, JSON по схеме)
+  prompt.go        инструкция для оценщика + описание задания
+  ratelimit.go     лимит ИИ-проверок на IP
   grader.go        детектор чанков + офлайн-оценщик
   course.go        загрузка заданий
   data/course.json контент: 5 модулей + видео и 6 вопросов

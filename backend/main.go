@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/json"
-	"errors"
 	"io/fs"
 	"log"
 	"net/http"
@@ -10,8 +9,6 @@ import (
 	"path/filepath"
 	"strings"
 	"unicode/utf8"
-
-	"github.com/anthropics/anthropic-sdk-go/v2"
 )
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
@@ -24,7 +21,7 @@ func aiConfigured() bool {
 	if os.Getenv("CHUNKLY_OFFLINE") == "1" {
 		return false
 	}
-	return os.Getenv("ANTHROPIC_API_KEY") != "" || os.Getenv("ANTHROPIC_AUTH_TOKEN") != ""
+	return os.Getenv("GEMINI_API_KEY") != ""
 }
 
 func main() {
@@ -32,12 +29,12 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	var grader *ClaudeGrader
+	var grader *GeminiGrader
 	if aiConfigured() {
-		grader = newClaudeGrader()
-		log.Printf("AI grader: Claude (%s)", grader.model)
+		grader = newGeminiGrader()
+		log.Printf("AI grader: Google Gemini (%s)", grader.model)
 	} else {
-		log.Printf("AI grader: offline rule-based mode (set ANTHROPIC_API_KEY to enable Claude)")
+		log.Printf("AI grader: offline rule-based mode (set GEMINI_API_KEY to enable Gemini)")
 	}
 
 	mux := http.NewServeMux()
@@ -50,7 +47,7 @@ func main() {
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
 		engine := "offline"
 		if grader != nil {
-			engine = "claude"
+			engine = "gemini"
 		}
 		writeJSON(w, 200, map[string]any{"ok": true, "engine": engine})
 	})
@@ -87,12 +84,7 @@ func main() {
 		}
 		ev, err := grader.Evaluate(r.Context(), t, req)
 		if err != nil {
-			var apiErr *anthropic.Error
-			if errors.As(err, &apiErr) {
-				log.Printf("claude API error %d: %v", apiErr.StatusCode, err)
-			} else {
-				log.Printf("grader error: %v", err)
-			}
+			log.Printf("grader error: %v", err)
 			// Graceful degradation: still give the learner feedback.
 			ev = offlineEvaluate(t, req)
 			ev.Summary = "AI grader unavailable right now — showing quick rule-based feedback. " + ev.Summary

@@ -99,9 +99,9 @@ export default function App() {
           <a className={`final-link ${path === '/video' ? 'on' : ''}`} href="#/video"><Clapperboard size={18} /> {t(lang, 'Final Video Lab', 'Финальное видео')}</a>
         </nav>
         <div className="side-foot">
-          <span className={`engine-badge ${engine}`}>
-            {engine === 'claude' ? <Sparkles size={14} /> : <Cpu size={14} />}
-            {engine === 'claude' ? 'AI grader: Claude' : t(lang, 'AI grader: offline mode', 'ИИ-оценщик: офлайн')}
+          <span className={`engine-badge ${engine === 'gemini' ? 'ai' : engine}`}>
+            {engine === 'gemini' ? <Sparkles size={14} /> : <Cpu size={14} />}
+            {engine === 'gemini' ? 'AI grader: Gemini' : t(lang, 'AI grader: offline mode', 'ИИ-оценщик: офлайн')}
           </span>
           <button className="link-btn" onClick={() => confirm(t(lang, 'Reset all progress?', 'Сбросить весь прогресс?')) && resetProgress()}>
             <RotateCcw size={13} /> {t(lang, 'Reset progress', 'Сбросить прогресс')}

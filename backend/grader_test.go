@@ -8,9 +8,6 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
-
-	"github.com/anthropics/anthropic-sdk-go/v2"
-	"github.com/anthropics/anthropic-sdk-go/v2/option"
 )
 
 func TestDetectChunks(t *testing.T) {
@@ -21,19 +18,19 @@ func TestDetectChunks(t *testing.T) {
 	}
 }
 
-func TestClaudeRequestAndParse(t *testing.T) {
+func TestGeminiRequestAndParse(t *testing.T) {
 	var body map[string]any
+	var path, key, rawQuery string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		path, key, rawQuery = r.URL.Path, r.Header.Get("x-goog-api-key"), r.URL.RawQuery
 		b, _ := io.ReadAll(r.Body)
 		_ = json.Unmarshal(b, &body)
-		if !strings.Contains(r.Header.Get("anthropic-beta"), "server-side-fallback") {
-			t.Errorf("missing fallback beta header: %q", r.Header.Get("anthropic-beta"))
-		}
 		ev := `{"score":71,"level":"B1+","summary":"ok","strengths":["a"],"criteria":[{"name":"Task","score":7,"comment":"c"}],"errors":[{"quote":"she say","type":"grammar","explanation":"3rd person","correction":"she says"}],"chunksUsed":[],"chunksMissing":[],"improved":"x","tips":["t"]}`
 		out, _ := json.Marshal(map[string]any{
-			"id": "msg_1", "type": "message", "role": "assistant", "model": "claude-opus-5-5",
-			"stop_reason": "end_turn", "content": []map[string]any{{"type": "text", "text": ev}},
-			"usage": map[string]any{"input_tokens": 1, "output_tokens": 1},
+			"candidates": []map[string]any{{
+				"content":      map[string]any{"role": "model", "parts": []map[string]any{{"text": "thinking...", "thought": true}, {"text": ev}}},
+				"finishReason": "STOP",
+			}},
 		})
 		w.Header().Set("Content-Type", "application/json")
 		_, _ = w.Write(out)
@@ -44,19 +41,37 @@ func TestClaudeRequestAndParse(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	g := &ClaudeGrader{client: anthropic.NewClient(option.WithBaseURL(srv.URL), option.WithAPIKey("test")), model: "claude-opus-5-5", effort: anthropic.BetaOutputConfigEffortMedium}
+	g := &GeminiGrader{apiKey: "test-key", model: "gemini-test", baseURL: srv.URL, http: srv.Client()}
 	ev, err := g.Evaluate(context.Background(), tasks["v-q1"], EvalRequest{TaskID: "v-q1", Answer: "she say Bangkok is busy", Lang: "ru"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ev.Score != 71 || ev.Engine != "claude" || len(ev.Errors) != 1 {
+	if ev.Score != 71 || ev.Engine != "gemini" || len(ev.Errors) != 1 {
 		t.Fatalf("bad parse: %+v", ev)
 	}
-	if body["fallbacks"] != "default" {
-		t.Errorf("fallbacks = %v", body["fallbacks"])
+	if path != "/models/gemini-test:generateContent" || key != "test-key" || rawQuery != "" {
+		t.Errorf("path=%q key=%q query=%q", path, key, rawQuery)
 	}
-	oc, _ := body["output_config"].(map[string]any)
-	if oc["effort"] != "medium" || oc["format"] == nil {
-		t.Errorf("output_config = %v", oc)
+	gc, _ := body["generationConfig"].(map[string]any)
+	if gc["responseMimeType"] != "application/json" || gc["responseSchema"] == nil {
+		t.Errorf("generationConfig = %v", gc)
+	}
+	if !strings.Contains(string(mustJSON(body["contents"])), "Bangkok") {
+		t.Errorf("answer not sent")
 	}
 }
+
+func TestGeminiAPIError(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(429)
+		_, _ = w.Write([]byte(`{"error":{"code":429,"message":"quota","status":"RESOURCE_EXHAUSTED"}}`))
+	}))
+	defer srv.Close()
+	tasks, _ := loadTasks()
+	g := &GeminiGrader{apiKey: "k", model: "m", baseURL: srv.URL, http: srv.Client()}
+	if _, err := g.Evaluate(context.Background(), tasks["u1-writing"], EvalRequest{Answer: "hello world"}); err == nil || !strings.Contains(err.Error(), "RESOURCE_EXHAUSTED") {
+		t.Fatalf("expected quota error, got %v", err)
+	}
+}
+
+func mustJSON(v any) []byte { b, _ := json.Marshal(v); return b }

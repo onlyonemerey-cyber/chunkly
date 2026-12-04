@@ -10,7 +10,7 @@ RUN npm run build
 FROM golang:1-alpine AS api
 ENV GOTOOLCHAIN=auto CGO_ENABLED=0
 WORKDIR /src
-COPY backend/go.mod backend/go.sum ./
+COPY backend/go.mod backend/go.sum* ./
 RUN go mod download
 COPY backend/ ./
 RUN go build -ldflags="-s -w" -o /chunkly .

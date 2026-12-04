@@ -157,7 +157,7 @@ func clamp(v, lo, hi int) int {
 	return v
 }
 
-// offlineEvaluate is a rule-based fallback used when no Claude credentials are configured.
+// offlineEvaluate is a rule-based fallback used when no AI key is configured.
 func offlineEvaluate(t *GradableTask, req EvalRequest) Evaluation {
 	ru := req.Lang == "ru"
 	tr := func(en, rus string) string {
@@ -266,8 +266,8 @@ func offlineEvaluate(t *GradableTask, req EvalRequest) Evaluation {
 	ev.Score = (task + lex + gram + coh) * 10 / 4
 	ev.Level = levelFor(ev.Score)
 	ev.Summary = tr(
-		"Quick rule-based check (AI grader is offline — set ANTHROPIC_API_KEY for full feedback).",
-		"Быстрая проверка по правилам (ИИ-оценщик выключен — задайте ANTHROPIC_API_KEY для полного разбора).")
+		"Quick rule-based check (AI grader is offline — set GEMINI_API_KEY for full feedback).",
+		"Быстрая проверка по правилам (ИИ-оценщик выключен — задайте GEMINI_API_KEY для полного разбора).")
 	if len(missing) > 0 && t.MinChunks > 0 {
 		ev.Tips = append(ev.Tips, tr("Try to include: ", "Попробуй добавить: ")+strings.Join(missing, ", "))
 	}

@@ -65,9 +65,9 @@ export default function Feedback({ ev, answer, lang }: { ev: Evaluation; answer:
         <div className="fb-head-text">
           <div className="fb-badges">
             <span className="pill level">CEFR ≈ {ev.level}</span>
-            <span className={`pill engine ${ev.engine}`}>
-              {ev.engine === 'claude' ? <Sparkles size={13} /> : <Cpu size={13} />}
-              {ev.engine === 'claude' ? t(lang, 'AI feedback', 'ИИ-оценка') : t(lang, 'Rule-based check', 'Проверка по правилам')}
+            <span className={`pill engine ${ev.engine === 'offline' ? 'offline' : 'ai'}`}>
+              {ev.engine !== 'offline' ? <Sparkles size={13} /> : <Cpu size={13} />}
+              {ev.engine !== 'offline' ? t(lang, 'AI feedback', 'ИИ-оценка') : t(lang, 'Rule-based check', 'Проверка по правилам')}
             </span>
             {ev.wordCount > 0 && <span className="pill">{ev.wordCount} {t(lang, 'words', 'слов')}</span>}
           </div>

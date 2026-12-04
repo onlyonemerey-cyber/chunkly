@@ -1,15 +1,8 @@
 package main
 
 import (
-	"context"
-	"encoding/json"
-	"errors"
 	"fmt"
-	"os"
 	"strings"
-	"time"
-
-	"github.com/anthropics/anthropic-sdk-go/v2"
 )
 
 const systemPrompt = `You are an expert, encouraging English speaking & writing examiner for the B1+ course "Chunks in Motion" (learners aged 17+). The course trains learners to replace basic words and clichés (nice, big, crowded, look around, mostly) with natural idiomatic chunks, and to move from flat lists to layered answers with contrast, cause-and-effect, speculation and nuance (IELTS-style Parts 1, 2, 3).
@@ -36,48 +29,6 @@ Other fields:
 
 If the answer is a speech-to-text transcript, ignore missing punctuation/capitalisation and obvious recognition glitches; focus on grammar, vocabulary, structure and fluency markers (fillers, repetition, length vs. time).
 If the answer is empty, off-topic or not in English, give a low score and say so.`
-
-var evalSchema = json.RawMessage(`{
-  "type": "object",
-  "additionalProperties": false,
-  "required": ["score","level","summary","strengths","criteria","errors","chunksUsed","chunksMissing","improved","tips"],
-  "properties": {
-    "score": {"type": "integer"},
-    "level": {"type": "string"},
-    "summary": {"type": "string"},
-    "strengths": {"type": "array", "items": {"type": "string"}},
-    "criteria": {"type": "array", "items": {
-      "type": "object", "additionalProperties": false, "required": ["name","score","comment"],
-      "properties": {"name": {"type": "string"}, "score": {"type": "integer"}, "comment": {"type": "string"}}
-    }},
-    "errors": {"type": "array", "items": {
-      "type": "object", "additionalProperties": false, "required": ["quote","type","explanation","correction"],
-      "properties": {"quote": {"type": "string"}, "type": {"type": "string"}, "explanation": {"type": "string"}, "correction": {"type": "string"}}
-    }},
-    "chunksUsed": {"type": "array", "items": {"type": "string"}},
-    "chunksMissing": {"type": "array", "items": {"type": "string"}},
-    "improved": {"type": "string"},
-    "tips": {"type": "array", "items": {"type": "string"}}
-  }
-}`)
-
-type ClaudeGrader struct {
-	client anthropic.Client
-	model  string
-	effort anthropic.BetaOutputConfigEffort
-}
-
-func newClaudeGrader() *ClaudeGrader {
-	model := os.Getenv("CLAUDE_MODEL")
-	if model == "" {
-		model = "claude-opus-5-5"
-	}
-	effort := anthropic.BetaOutputConfigEffort(os.Getenv("CLAUDE_EFFORT"))
-	if effort == "" {
-		effort = anthropic.BetaOutputConfigEffortMedium
-	}
-	return &ClaudeGrader{client: anthropic.NewClient(), model: model, effort: effort}
-}
 
 func buildTaskBrief(t *GradableTask, req EvalRequest, wc int, used []string) string {
 	var b strings.Builder
@@ -132,51 +83,4 @@ func buildTaskBrief(t *GradableTask, req EvalRequest, wc int, used []string) str
 	}
 	b.WriteString("\n<learner_answer>\n" + req.Answer + "\n</learner_answer>")
 	return b.String()
-}
-
-func (g *ClaudeGrader) Evaluate(ctx context.Context, t *GradableTask, req EvalRequest) (Evaluation, error) {
-	wc := len(words(req.Answer))
-	used, _ := detectChunks(req.Answer, t.TargetChunks)
-
-	ctx, cancel := context.WithTimeout(ctx, 120*time.Second)
-	defer cancel()
-
-	resp, err := g.client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-		Model:     g.model,
-		MaxTokens: 16000,
-		Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaServerSideFallback2026_07_01},
-		Fallbacks: anthropic.BetaFallbacksParamOfDefault(),
-		System:    []anthropic.BetaTextBlockParam{{Text: systemPrompt, CacheControl: anthropic.NewBetaCacheControlEphemeralParam()}},
-		OutputConfig: anthropic.BetaOutputConfigParam{
-			Effort: g.effort,
-			Format: anthropic.BetaJSONOutputFormatParam{Schema: evalSchema},
-		},
-		Messages: []anthropic.BetaMessageParam{
-			anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(buildTaskBrief(t, req, wc, used))),
-		},
-	})
-	if err != nil {
-		return Evaluation{}, err
-	}
-	if resp.StopReason == anthropic.BetaStopReasonRefusal {
-		return Evaluation{}, errors.New("the model declined to grade this answer")
-	}
-	var text strings.Builder
-	for _, block := range resp.Content {
-		if tb, ok := block.AsAny().(anthropic.BetaTextBlock); ok {
-			text.WriteString(tb.Text)
-		}
-	}
-	raw := text.String()
-	if i, j := strings.Index(raw, "{"), strings.LastIndex(raw, "}"); i >= 0 && j > i {
-		raw = raw[i : j+1]
-	}
-	var ev Evaluation
-	if err := json.Unmarshal([]byte(raw), &ev); err != nil {
-		return Evaluation{}, fmt.Errorf("could not parse grader output: %w", err)
-	}
-	ev.Engine = "claude"
-	ev.WordCount = wc
-	ev.Score = clamp(ev.Score, 0, 100)
-	return ev, nil
 }
